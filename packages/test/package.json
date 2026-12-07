@@ -29,7 +29,7 @@
   "dependencies": {
     "@latch-local/runtime": "workspace:*",
     "@latch-local/contracts": "workspace:*",
-    "playwright": "1.65.1"
+    "playwright": "1.65.2"
   },
   "repository": {
     "type": "git",
