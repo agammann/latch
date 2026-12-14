@@ -60,7 +60,7 @@ function Catalog() {
         </button>
       </form>
       <p role="status" data-testid="count">
-        {state.items.length} results
+        {state.items.length} {state.items.length === 1 ? 'result' : 'results'}
       </p>
       <p role="alert">{error}</p>
       <ul className="results">

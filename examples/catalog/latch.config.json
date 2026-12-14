@@ -250,7 +250,7 @@
             "testId": "count"
           },
           "kind": "text",
-          "equals": "1 results"
+          "equals": "1 result"
         },
         {
           "target": {
@@ -298,7 +298,7 @@
             "testId": "count"
           },
           "kind": "text",
-          "equals": "1 results"
+          "equals": "1 result"
         }
       ]
     },
@@ -558,7 +558,7 @@
             "testId": "count"
           },
           "kind": "text",
-          "equals": "1 results"
+          "equals": "1 result"
         },
         {
           "target": {
@@ -590,7 +590,7 @@
             "testId": "count"
           },
           "kind": "text",
-          "equals": "1 results"
+          "equals": "1 result"
         }
       ],
       "after": [
@@ -645,7 +645,7 @@
             "testId": "count"
           },
           "kind": "text",
-          "equals": "1 results"
+          "equals": "1 result"
         }
       ],
       "after": [

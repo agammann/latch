@@ -20,9 +20,9 @@ Latch turns selected functions in an existing React/Vite application into typed 
 
 1. Open [Latch Studio](https://latch-studio.alx21.chatgpt.site).
 2. Connect an exported function or React callback that exists in your application.
-3. Define input and result schemas, then check your sample values.
-4. Select **Download integration** and obtain the six matching v1 packages using the [installation guide](docs/installation.md).
-5. Follow the [installation guide](docs/installation.md) to generate, review, apply, and test the integration in your own project.
+3. Define input and result schemas, then check your sample values. This validates the schemas and values without calling your handler.
+4. Select **Download integration**. Extract the ZIP outside your app and open `INSTALL.md`. If you kept the starter values, use [the two-command catalog demo](docs/studio.md#run-the-starter-example) to try a working app. The ZIP contains integration files only.
+5. For your own handler, copy `latch.config.json` beside your app’s `package.json`. Follow the [installation guide](docs/installation.md) to install the six packages, add the mount marker, generate, review, and apply. With the app running at `baseUrl`, run `pnpm exec latch test` from its root and check the Handler results.
 
 No account or API key is required. Editing and generation happen in the browser. Use **Save draft** before closing the tab; drafts are not saved automatically. The downloaded `preview/` files are for review. The CLI generates the files and ownership record used for an actual installation.
 

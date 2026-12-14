@@ -42,7 +42,27 @@ Once every contract and sample is valid, select **Download integration**. Its ZI
 
 **Download runtime packages** displays its package version and includes six matching tarballs plus SHA256SUMS. Keep all six installed packages on the same version; the current GitHub set is linked in the installation guide. The dated Studio version 5 download was compared byte for byte with the published v1.0.0 package set on October 7, 2026 (UTC). The [installation guide](installation.md) also provides the immutable GitHub release links. Keep the six matching tarballs available while installing and maintaining the integration.
 
-Continue with [Installation](installation.md). Copy the configuration into your application, keep `preview/` outside application source, and let the CLI generate and own the installed files.
+### Run the starter example
+
+Keep the sample ZIP for reference. It contains no app. From the [Latch checkout](quickstart.md#1-prepare-the-checkout) with Node 22.12+ and pnpm 10.17.1, run:
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm demo
+```
+
+Open http://127.0.0.1:5173, search for `lamp` and select **Open Arc desk lamp**. Look for **Selected: lamp**. This runs the bundled catalog independently of the ZIP. Studio only checked your sample data. Stop the demo with Ctrl+C before running the [Handler tests](quickstart.md#2-run-the-ordinary-browser-checks) with Playwright Chromium installed.
+
+### Run your own integration
+
+Extract the ZIP outside your app, open `INSTALL.md` and copy only `latch.config.json` beside your app’s `package.json`. Keep `preview/` outside the source tree. Match the binding to your source, [install the packages and add the mount marker](installation.md). From your app root, run:
+
+```sh
+pnpm exec latch generate
+pnpm exec latch check
+```
+
+Review `src/latch.generated/integration.ts` and `.latch/installation.diff` before running `pnpm exec latch apply`. Start Vite at the configured `baseUrl`. In a second terminal at the app root, run [`pnpm exec latch test`](installation.md#5-start-your-app-and-run-tests) to execute your Handler cases.
 
 ## Opening an existing configuration
 

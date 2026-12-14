@@ -6,6 +6,7 @@
   "packageManager": "pnpm@10.17.1",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "demo": "pnpm build && pnpm --dir examples/catalog dev",
     "check:examples": "node scripts/check-examples.mjs",
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
     "verify": "node scripts/verify.mjs",
