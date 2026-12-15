@@ -18,11 +18,18 @@ Latch turns selected functions in an existing React/Vite application into typed 
 
 ## Start in your browser
 
-1. Open [Latch Studio](https://latch-studio.alx21.chatgpt.site).
-2. Connect an exported function or React callback that exists in your application.
-3. Define input and result schemas, then check your sample values. This validates the schemas and values without calling your handler.
-4. Select **Download integration**. Extract the ZIP outside your app and open `INSTALL.md`. If you kept the starter values, use [the two-command catalog demo](docs/studio.md#run-the-starter-example) to try a working app. The ZIP contains integration files only.
-5. For your own handler, copy `latch.config.json` beside your app’s `package.json`. Follow the [installation guide](docs/installation.md) to install the six packages, add the mount marker, generate, review, and apply. With the app running at `baseUrl`, run `pnpm exec latch test` from its root and check the Handler results.
+1. **Define** a tool in [Latch Studio](https://latch-studio.alx21.chatgpt.site). Connect an exported function or React callback and define input and result schemas.
+2. **Validate** the sample values against the schemas. This check does not run your handler.
+3. Select **Download integration** to get the ZIP. It contains integration files only. To try the starter app, run the [two-command catalog demo](docs/studio.md#run-the-starter-example).
+
+<details>
+<summary>Set up the integration in your app</summary>
+
+1. Extract the ZIP outside your app and open `INSTALL.md`.
+2. Copy `latch.config.json` beside your app’s `package.json`. Follow the [installation guide](docs/installation.md) to install the six packages, add the mount marker, generate, review, and apply.
+3. With the app running at `baseUrl`, run `pnpm exec latch test` from its root and check the Handler results.
+
+</details>
 
 No account or API key is required. Editing and generation happen in the browser. Use **Save draft** before closing the tab; drafts are not saved automatically. The downloaded `preview/` files are for review. The CLI generates the files and ownership record used for an actual installation.
 
