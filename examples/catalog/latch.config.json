@@ -262,6 +262,30 @@
       ]
     },
     {
+      "name": "search ignores surrounding whitespace and a blank query resets results",
+      "route": "/",
+      "fixture": "fresh-page",
+      "mode": "handler",
+      "timeoutMs": 15000,
+      "calls": [
+        {
+          "tool": "catalog.search",
+          "input": { "query": " lamp " },
+          "result": [
+            { "path": ["items", "length"], "equals": 1 },
+            { "path": ["items", "0", "id"], "equals": "lamp" },
+            { "path": ["items", "0", "price"], "equals": 48 }
+          ]
+        },
+        {
+          "tool": "catalog.search",
+          "input": { "query": "   " },
+          "result": [{ "path": ["items", "length"], "equals": 4 }]
+        }
+      ],
+      "ui": [{ "target": { "testId": "count" }, "kind": "text", "equals": "4 results" }]
+    },
+    {
       "name": "human search is visible to handler",
       "route": "/",
       "fixture": "fresh-page",

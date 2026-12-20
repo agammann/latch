@@ -37,10 +37,11 @@ export function createCatalog() {
       const next = { ...state, ...input }; // omitted values preserve current filters; empty query and 'all' reset explicitly
       await new Promise((r) => setTimeout(r, 20));
       context?.assertActive();
+      const query = next.query.trim().toLowerCase();
       const visible = items
         .filter(
           (i) =>
-            i.name.toLowerCase().includes(next.query.toLowerCase()) &&
+            i.name.toLowerCase().includes(query) &&
             (next.category === 'all' || i.category === next.category),
         )
         .sort((a, b) =>
