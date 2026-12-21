@@ -31,7 +31,7 @@ From the repository root, with ports **5173** and **5174** free:
 node scripts/ci-handler.mjs
 ```
 
-The script starts both development servers, runs the configured Handler cases and their UI assertions, writes `reports/ci-catalog.json` and `reports/ci-docs.json`, and stops its servers. Expect **10 catalog cases and 6 documentation cases to pass**, with no failed or blocked cases. Native cases are explicitly recorded as not run in this lane. The checked-in configurations are unchanged.
+The script starts both development servers, runs the configured Handler cases and their UI assertions, writes `reports/ci-catalog.json` and `reports/ci-docs.json`, and stops its servers. Expect **11 catalog cases and 6 documentation cases to pass**, with no failed or blocked cases. Native cases are explicitly recorded as not run in this lane. The checked-in configurations are unchanged.
 
 ## 3. Explore the catalog and local console
 

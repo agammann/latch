@@ -22,7 +22,7 @@ The workflow uploads the report directory even when a check fails. This ordinary
 
 ## Native Chromium CI lane
 
-After the same build and browser installation, run `node scripts/ci-handler.mjs --native`. This runs all 11 catalog and 7 documentation cases with `--enable-features=WebMCP,WebMCPTesting`, including both required native cases. It writes `reports/ci-native-catalog.json` and `reports/ci-native-docs.json`. Both configurations are derived in memory; the shipped examples remain unchanged. A missing browser API or any blocked case produces a nonzero exit. No native API is simulated.
+After the same build and browser installation, run `node scripts/ci-handler.mjs --native`. This runs all 12 catalog and 7 documentation cases with `--enable-features=WebMCP,WebMCPTesting`, including both required native cases. It writes `reports/ci-native-catalog.json` and `reports/ci-native-docs.json`. Both configurations are derived in memory; the shipped examples remain unchanged. A missing browser API or any blocked case produces a nonzero exit. No native API is simulated.
 
 ## Native release lane
 
