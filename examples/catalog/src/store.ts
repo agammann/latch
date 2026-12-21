@@ -28,11 +28,23 @@ export function createCatalog() {
   };
   const listeners = new Set<() => void>();
   let queue = Promise.resolve();
-  const commit = (next: CatalogState) => {
-    state = next;
+  let snapshot = state;
+  let draft: { query: string } | undefined;
+  const publish = () => {
+    snapshot = draft ? { ...state, ...draft } : state;
     listeners.forEach((l) => l());
   };
+  const commit = (next: CatalogState) => {
+    state = next;
+    publish();
+  };
   function search(input: SearchInput, context?: ExecutionContext): Promise<CatalogState> {
+    // Echo human typing synchronously while older searches finish in FIFO order.
+    const edit = !context && input.query !== undefined ? { query: input.query } : undefined;
+    if (edit) {
+      draft = edit;
+      publish();
+    }
     const task = queue.then(async () => {
       const next = { ...state, ...input }; // omitted values preserve current filters; empty query and 'all' reset explicitly
       await new Promise((r) => setTimeout(r, 20));
@@ -51,6 +63,7 @@ export function createCatalog() {
               ? b.price - a.price
               : a.name.localeCompare(b.name),
         );
+      if (draft === edit) draft = undefined;
       commit({ ...next, items: visible, selectedId: '' });
       return state;
     });
@@ -67,7 +80,7 @@ export function createCatalog() {
         listeners.delete(l);
       };
     },
-    read: () => state,
+    read: () => snapshot,
     readVisible: async () => {
       await queue;
       return state;

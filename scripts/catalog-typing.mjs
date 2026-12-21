@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { createServer } from 'vite';
+
+const server = await createServer({ root: 'examples/catalog', server: { host: '127.0.0.1', port: 0 } });
+let browser;
+try {
+  await server.listen();
+  browser = await chromium.launch();
+  const page = await browser.newPage();
+  await page.goto(server.resolvedUrls.local[0]);
+  const search = page.getByLabel('Search catalog');
+  await search.pressSequentially('lamp');
+  await page.getByText('1 result', { exact: true }).waitFor({ timeout: 3000 });
+  assert.equal(await search.inputValue(), 'lamp');
+  await page.getByRole('button', { name: 'Open Arc desk lamp' }).click();
+  await page.getByText('Selected: lamp').waitFor();
+} finally {
+  await browser?.close();
+  await server.close();
+}
