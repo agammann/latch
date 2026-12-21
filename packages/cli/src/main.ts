@@ -6,7 +6,7 @@ import { generate, check, apply, rollback } from './generate.js';
 import { inspect } from './inspect.js';
 import { inspectionCompiler } from './config.js';
 import { safe, write } from './files.js';
-import { serve, testProject } from './service.js';
+import { nativeRequirements, serve, testProject } from './service.js';
 import { formatReport } from '@latch-local/test';
 import { VERSION } from './version.js';
 import { stopActiveCompilers } from './ts7.js';
@@ -86,8 +86,8 @@ export async function main(args = process.argv.slice(2)) {
       platform: process.platform,
       root,
       configuration: fs.existsSync(safe(root, 'latch.config.json')) ? 'present' : 'missing',
-      nativeTarget: 'Chrome 155 document.modelContext (object input)',
-      requiredFlag: 'chrome://flags/#enable-webmcp-testing',
+      nativeTarget: nativeRequirements.target,
+      requiredFlag: nativeRequirements.configuration,
       featureDetection: 'not run (requires website)',
       nativeRegistration: 'not run',
       nativeInvocation: 'not run',

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Update the test runner to Playwright 1.65.1. Enable both WebMCP and WebMCPTesting for native tests and pass object inputs to the bundled headless Chromium 159.0.8154.6. Other 159 builds remain blocked.
+- Show the measured object-input targets and both required features in `latch doctor` and the local console. Match the consumer browser installation instructions to the runner.
+- Keep schema 1 and the existing input forms for earlier targets. A rejected native call is never retried with another input form.
+
 ## 1.1.0
 
 - Deliver the previously unreleased TypeScript 7.0.2 validator, explicit compiler selection and version reporting, while retaining the TypeScript 5.9.3 fallback and TypeScript 6 binding parser. The exact native compiler API and filesystem observation limits remain documented.

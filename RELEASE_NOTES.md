@@ -1,3 +1,9 @@
+# Latch 1.1.1
+
+The six matching packages now use Playwright 1.65.1 for browser tests. The native runner enables `--enable-features=WebMCP,WebMCPTesting` and sends object inputs to bundled headless Chromium **159.0.8154.6**. Other 159 builds remain blocked. See the [dated compatibility record](docs/compatibility-2026-11-24.md) for the scope of the measurements. The local console and `latch doctor` now show both required features.
+
+[Upgrade all six packages together](docs/installation.md), install the matching Chromium build if you use it, then run `latch generate` and `latch check`. Schema 1 and earlier input forms are unchanged. Studio downloads remain separate. Publication requires a manual workflow dispatch on main with the exact tag and all release checks passing.
+
 # Latch 1.1.0
 
 This minor release delivers the existing TypeScript 7.0.2 validation and compiler reporting work in one matching six-package set. It retains schema 1, documented CLI/runtime contracts, source ownership and rollback rules, and the measured Chromium 156/Chrome 155 native targets. Unstable compiler APIs, bounded observations, and unsupported browsers remain explicit limits.

@@ -8,6 +8,10 @@ import { inspect } from './inspect.js';
 import { checkAndCapture } from './generate.js';
 import { hash, json, read, safe, write, sources } from './files.js';
 import { runTests, formatReport } from '@latch-local/test';
+export const nativeRequirements = {
+  target: 'document.modelContext (object input) · Chrome 155.0.8059.39 · Playwright Chromium 156.0.8078.4 and Chromium 159.0.8154.6',
+  configuration: '--enable-features=WebMCP,WebMCPTesting',
+};
 export function fingerprint(root: string) {
   return hash(
     ['latch.config.json', ...sources(root), 'src/latch.generated/integration.ts']
@@ -94,8 +98,7 @@ export async function serve(root: string, port = 4545) {
           ...captured,
           checked,
           compatibility: {
-            target: 'Chrome 155 · Document API',
-            configuration: 'WebMCPTesting flag',
+            ...nativeRequirements,
             native: 'Run configured native tests to verify this project',
           },
           busy,

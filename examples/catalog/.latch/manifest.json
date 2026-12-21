@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatorVersion": "1.1.0",
+  "generatorVersion": "1.1.1",
   "files": {
     "src/latch.generated/integration.ts": {
       "before": null,
-      "after": "0e91086ca4a63efee05e84c7fe38fd8df6410f6db77f02b1a33a2e7ccb8f0697"
+      "after": "c236d705cc88ddd25426eae7e4756854cf380c7c2952288d86134fbe1c36af35"
     },
     "src/latch.generated/env.d.ts": {
       "before": null,

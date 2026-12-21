@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { serve } from '../packages/cli/dist/service.js';
 test('management service rejects rebinding, cross-origin reads and unauthenticated writes', async () => {
@@ -47,5 +48,22 @@ test('management service rejects rebinding, cross-origin reads and unauthenticat
     );
   } finally {
     await new Promise((r) => server.close(r));
+  }
+});
+
+test('doctor and console describe the runner’s native WebMCP requirements', async () => {
+  const doctor = JSON.parse(
+    execFileSync(process.execPath, ['packages/cli/dist/main.js', 'doctor']),
+  );
+  assert.equal(doctor.requiredFlag, '--enable-features=WebMCP,WebMCPTesting');
+  assert.match(doctor.nativeTarget, /Chromium 159\.0\.8154\.6/);
+  assert.equal(doctor.nativeInvocation, 'not run');
+  const { server, url } = await serve(path.resolve('examples/catalog'), 0);
+  try {
+    const { compatibility } = await (await fetch(url + '/api/project')).json();
+    assert.equal(compatibility.target, doctor.nativeTarget);
+    assert.equal(compatibility.configuration, doctor.requiredFlag);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
   }
 });
