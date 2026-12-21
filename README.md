@@ -1,6 +1,6 @@
 # Latch
 
-**Connect your site. Verify every action.**
+[**Search the fictional catalog**](https://latch-studio.alx21.chatgpt.site/#example). With `{"query":"lamp"}`, `catalog.search` returns one **Arc desk lamp for $48**. Compare the result with the [React catalog](reports/screenshots/catalog-desktop.png). The Studio editor’s **Test samples** tab checks schema compatibility separately.
 
 **[Open Latch Studio](https://latch-studio.alx21.chatgpt.site)** · [Documentation](docs/README.md) · [Try the examples](docs/quickstart.md)
 
