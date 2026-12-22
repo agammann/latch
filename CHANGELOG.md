@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Keep the latest text visible in the catalog search box while earlier searches finish in order.
+
 ## 1.1.1
 
 - Update the test runner to Playwright 1.65.1. Enable both WebMCP and WebMCPTesting for native tests and pass object inputs to the bundled headless Chromium 159.0.8154.6. Other 159 builds remain blocked.

@@ -1,3 +1,7 @@
+# Latch 1.1.2
+
+The catalog example shows each keystroke immediately. Earlier searches finish in order without overwriting newer text. The package APIs are unchanged.
+
 # Latch 1.1.1
 
 The six matching packages now use Playwright 1.65.1 for browser tests. The native runner enables `--enable-features=WebMCP,WebMCPTesting` and sends object inputs to bundled headless Chromium **159.0.8154.6**. Other 159 builds remain blocked. See the [dated compatibility record](docs/compatibility-2026-11-24.md) for the scope of the measurements. The local console and `latch doctor` now show both required features.
