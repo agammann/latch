@@ -21,6 +21,8 @@ The starter values are examples. They do not establish that your handler exists 
 
 ## 2. Check samples and project settings
 
+In **Test samples**, open **Guided schema check** to run a valid string input and an intentionally invalid numeric input against a separate starter contract without changing your draft. The validator rejects the numeric input; neither choice runs an application handler.
+
 In **Test samples**, supply a representative input and the result your real handler should return. Select **Check sample values**. A successful check means the values match the schemas; it does not execute the handler.
 
 In **Project setup**, set the application's loopback development URL and installation component. Studio exports Handler tests. Native invocation must be configured and verified separately using the [current compatibility record](compatibility-2026-11-24.md).
