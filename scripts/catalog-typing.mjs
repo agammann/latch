@@ -15,6 +15,15 @@ try {
   assert.equal(await search.inputValue(), 'lamp');
   await page.getByRole('button', { name: 'Open Arc desk lamp' }).click();
   await page.getByText('Selected: lamp').waitFor();
+
+  for (const width of [320, 375, 390, 640, 651, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    const overflow = await page.evaluate(() => {
+      const root = document.documentElement;
+      return root.scrollWidth - root.clientWidth;
+    });
+    assert.equal(overflow, 0, `Catalog overflows at ${width}px`);
+  }
 } finally {
   await browser?.close();
   await server.close();
