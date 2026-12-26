@@ -213,10 +213,16 @@ const docs = {
   tests: [
     test(
       'exported search updates shared UI',
-      [call('docs.search', { text: 'regression' }, [eq('matches.0.id', 'tests')])],
+      [
+        call('docs.search', { text: ' Regression ' }, [
+          eq('query', ' Regression '),
+          eq('matches.0.id', 'tests'),
+        ]),
+        call('docs.search', { text: 'regression' }, [eq('matches.0.id', 'tests')]),
+      ],
       {
         ui: [
-          count(1, 'documents'),
+          count(1, 'document'),
           { target: { label: 'Search documentation' }, kind: 'value', equals: 'regression' },
         ],
       },
@@ -226,7 +232,7 @@ const docs = {
       [call('docs.read', {}, [eq('query', 'React'), eq('matches.0.id', 'state')])],
       {
         before: [{ kind: 'fill', target: { label: 'Search documentation' }, value: 'React' }],
-        ui: [count(1, 'documents')],
+        ui: [count(1, 'document')],
       },
     ),
     test('invalid docs input', [call('docs.search', { text: false }, [], 'VALIDATION')], {
@@ -256,7 +262,7 @@ const docs = {
     test(
       'native exported search',
       [call('docs.search', { text: 'regression' }, [eq('matches.0.id', 'tests')])],
-      { mode: 'native', ui: [count(1, 'documents')] },
+      { mode: 'native', ui: [count(1, 'document')] },
     ),
   ],
 };

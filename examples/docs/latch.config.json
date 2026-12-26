@@ -195,6 +195,22 @@
         {
           "tool": "docs.search",
           "input": {
+            "text": " Regression "
+          },
+          "result": [
+            {
+              "path": ["query"],
+              "equals": " Regression "
+            },
+            {
+              "path": ["matches", "0", "id"],
+              "equals": "tests"
+            }
+          ]
+        },
+        {
+          "tool": "docs.search",
+          "input": {
             "text": "regression"
           },
           "result": [
@@ -211,7 +227,7 @@
             "testId": "count"
           },
           "kind": "text",
-          "equals": "1 documents"
+          "equals": "1 document"
         },
         {
           "target": {
@@ -259,7 +275,7 @@
             "testId": "count"
           },
           "kind": "text",
-          "equals": "1 documents"
+          "equals": "1 document"
         }
       ]
     },
@@ -423,7 +439,7 @@
             "testId": "count"
           },
           "kind": "text",
-          "equals": "1 documents"
+          "equals": "1 document"
         }
       ]
     }

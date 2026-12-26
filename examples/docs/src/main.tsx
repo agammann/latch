@@ -25,7 +25,7 @@ function App() {
         />
       </label>
       <p data-testid="count" role="status">
-        {state.matches.length} documents
+        {state.matches.length} {state.matches.length === 1 ? 'document' : 'documents'}
       </p>
       <ul className="results">
         {state.matches.map((d) => (
