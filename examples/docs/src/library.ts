@@ -43,11 +43,10 @@ export async function searchDocs(
 ): Promise<DocState> {
   context?.assertActive();
   const query = text ?? state.query;
+  const term = query.trim().toLowerCase();
   return commit({
     query,
-    matches: articles.filter((d) =>
-      (d.title + ' ' + d.body).toLowerCase().includes(query.toLowerCase()),
-    ),
+    matches: articles.filter((d) => (d.title + ' ' + d.body).toLowerCase().includes(term)),
     openedId: '',
   });
 }
