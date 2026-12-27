@@ -1,3 +1,7 @@
+# Latch 1.1.3
+
+Try guided schema validation in Studio. Catalog controls fit narrow screens and documentation searches ignore surrounding spaces.
+
 # Latch 1.1.2
 
 The catalog example shows each keystroke immediately. Earlier searches finish in order without overwriting newer text. The package APIs are unchanged.

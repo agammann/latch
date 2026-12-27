@@ -1,4 +1,4 @@
-# @latch-local/browser 1.1.2
+# @latch-local/browser 1.1.3
 
 Part of Latch: Connect your site. Verify every action.
 

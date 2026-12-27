@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- Try guided schema validation in Studio. Catalog controls fit narrow screens and documentation searches ignore surrounding spaces.
+
 ## 1.1.2
 
 - Keep the latest text visible in the catalog search box while earlier searches finish in order.
